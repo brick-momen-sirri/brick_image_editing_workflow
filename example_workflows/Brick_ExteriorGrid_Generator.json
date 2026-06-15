@@ -1,0 +1,262 @@
+{
+  "id": "a3ce520f-33a5-4da9-bb4a-8be52db34c3c",
+  "revision": 0,
+  "last_node_id": 5,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        1020,
+        -30
+      ],
+      "size": [
+        282.798828125,
+        314
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "01.png",
+        "image"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "PreviewImage",
+      "pos": [
+        1954.9009155994206,
+        295.98596080082524
+      ],
+      "size": [
+        652.7559183876992,
+        437.05225281090816
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 3,
+      "type": "ArchVizGridPromptBuilder",
+      "pos": [
+        1020,
+        360
+      ],
+      "size": [
+        288.6907455883269,
+        170
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "json_prompt",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "paragraph_prompt",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "shot_list_only",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Brick Grid Prompt Builder",
+      "properties": {
+        "Node name for S&R": "ArchVizGridPromptBuilder"
+      },
+      "widgets_values": [
+        "2",
+        true,
+        "Clean front architectural view",
+        "Oblique 45-degree corner view",
+        "Oblique 45-degree corner view",
+        "Low-angle hero view",
+        "Elevated contextual view",
+        "Wide establishing view",
+        "Close-up facade detail view",
+        "Professional regular archviz view",
+        "Professional regular archviz view"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "MarkdownNote",
+      "pos": [
+        590,
+        -30
+      ],
+      "size": [
+        410,
+        560
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "# Brick Grid Prompt Builder\n\nGenerate clean structured JSON prompts for creating exterior architectural visualization grid images from a reference image.\n\nThis node helps you build multi-angle camera studies of the same building while preserving the original design, massing, proportions, facade logic, roof shape, window rhythm, materials, scale, and architectural identity.\n\n## Features\n\n- Choose grid sizes: `1`, `2`, `4`, `6`, `8`, or `9`\n- Automatically maps layouts like `2x2`, `3x2`, and `3x3`\n- Select camera angle presets for each slot\n- Optional smart defaults for recommended camera combinations\n- Outputs:\n  - `json_prompt`\n  - `paragraph_prompt`\n  - `shot_list_only`\n\n## Best For\n\nGPT Image, Nano Banana, Qwen Image Edit, and other reference-based image generation models.\n\n## Main Use\n\nCreate professional exterior archviz contact sheets showing the same architecture from different camera angles without redesigning the building."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 4,
+      "type": "OpenAIGPTImageNodeV2",
+      "pos": [
+        1461.7501985100014,
+        294.0467043642534
+      ],
+      "size": [
+        398.2550597731115,
+        344
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 2
+        },
+        {
+          "label": "image_1",
+          "name": "model.images.image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "label": "image_2",
+          "name": "model.images.image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "mask",
+          "name": "model.mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "OpenAIGPTImageNodeV2"
+      },
+      "widgets_values": [
+        "\n  \"task\": \"Create a 1x2 grid of exterior architectural visualization images from the provided reference image.\",\n  \"main_instruction\": \"Use the input image as the main design reference. Preserve the original building identity, massing, proportions, facade logic, architectural language, window rhythm, roof shape, openings, scale, and overall design character. Generate two different camera angles of the same exterior architecture, making the result look like a professional architectural visualization camera study.\",\n  \"grid_config\": {\n    \"layout\": \"1x2\",\n    \"total_images\": 2,\n    \"aspect_ratio\": \"1:1 per image\",\n    \"presentation\": \"clean professional contact sheet\",\n    \"consistency\": \"same building, same design, same environment logic, different camera angles\"\n  },\n  \"quality_style\": {\n    \"render_quality\": \"photorealistic high-end architectural visualization\",\n    \"lighting\": \"natural realistic daylight\",\n    \"atmosphere\": \"clean, calm, elegant, realistic\",\n    \"detail_level\": \"sharp architectural details, realistic scale, clean edges, accurate perspective\",\n    \"camera_feel\": \"professional architectural photography\"\n  },\n  \"preserve_from_reference\": [\n    \"building design\",\n    \"main proportions\",\n    \"facade composition\",\n    \"window and door placement\",\n    \"roof and volume shape\",\n    \"architectural details\",\n    \"overall color mood\",\n    \"site relationship\",\n    \"realistic scale\"\n  ],\n  \"avoid\": [\n    \"do not redesign the building\",\n    \"do not change the architectural style\",\n    \"do not invent a new facade\",\n    \"do not add extra floors\",\n    \"do not change the main massing\",\n    \"do not change the building function\",\n    \"do not exaggerate materials\",\n    \"do not create fantasy architecture\",\n    \"do not add unrealistic details\",\n    \"do not distort perspective\"\n  ],\n  \"shots\": [\n    {\n      \"slot\": 1,\n      \"angle_name\": \"Clean front architectural view\",\n      \"camera_description\": \"Straight or slightly offset front view at human eye level with controlled vertical lines, balanced margins, and a clear full reading of the main facade. Show the entrance, window rhythm, facade proportions, material logic, roof edge, and ground connection while keeping the original building design unchanged.\"\n    },\n    {\n      \"slot\": 2,\n      \"angle_name\": \"Oblique 45-degree corner view\",\n      \"camera_description\": \"Three-quarter exterior view from one building corner at roughly 45 degrees, showing both the primary facade and side volume. Emphasize depth, massing, facade rhythm, window placement, roof shape, and realistic perspective while preserving the exact architectural language and proportions from the reference.\"\n    }\n  ],\n  \"final_output\": \"A professional 1x2 grid showing the same exterior architecture from two different camera angles, with consistent design, realistic lighting, clean composition, and high-end architectural visualization quality.\"\n}",
+        "gpt-image-2",
+        "3840x2160",
+        1024,
+        1024,
+        "auto",
+        "low",
+        1,
+        2011271999,
+        "randomize"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      4,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      1,
+      0,
+      4,
+      1,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.8521005042956729,
+      "offset": [
+        -516.5177635423977,
+        206.6088868020413
+      ]
+    },
+    "frontendVersion": "1.43.18",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

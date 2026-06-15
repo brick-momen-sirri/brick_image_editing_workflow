@@ -1,0 +1,853 @@
+{
+  "id": "0e9503b6-c16d-48e4-ae4a-b02534825a17",
+  "revision": 0,
+  "last_node_id": 278,
+  "last_link_id": 385,
+  "nodes": [
+    {
+      "id": 272,
+      "type": "LoadImage",
+      "pos": [
+        -1658.8572620202933,
+        576.2133987808788
+      ],
+      "size": [
+        282.798828125,
+        314
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            377
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.1",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "0001.png",
+        "image"
+      ]
+    },
+    {
+      "id": 273,
+      "type": "LoadImage",
+      "pos": [
+        -1658.9335419200336,
+        954.8275994016194
+      ],
+      "size": [
+        282.798828125,
+        314.0000000000001
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            378
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.1",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "0002.png",
+        "image"
+      ]
+    },
+    {
+      "id": 274,
+      "type": "LoadImage",
+      "pos": [
+        -1671.1319782203457,
+        1341.878577215726
+      ],
+      "size": [
+        282.798828125,
+        314
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            379
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.1",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "0006.png",
+        "image"
+      ]
+    },
+    {
+      "id": 275,
+      "type": "SaveArchVizImage",
+      "pos": [
+        -277.18562253146644,
+        578.3507574211233
+      ],
+      "size": [
+        340,
+        294
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 381
+        }
+      ],
+      "outputs": [
+        {
+          "name": "project_root",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "saved_primary_path",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "version",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "aux_id": "brick-momen-sirri/comfyui_brick_tools",
+        "ver": "5df9f270fcb3bf43f5d182abe5f20c0c1838fed8",
+        "Node name for S&R": "SaveArchVizImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "0000_base",
+        "GPT2.0",
+        "camera_number",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "color": "#364152",
+      "bgcolor": "#1c222b",
+      "boxcolor": "#0f141a"
+    },
+    {
+      "id": 268,
+      "type": "OpenAIGPTImage1",
+      "pos": [
+        -780.0000480369283,
+        579.9999740977347
+      ],
+      "size": [
+        400,
+        440
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 380
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 385
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            381
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.3",
+        "Node name for S&R": "OpenAIGPTImage1",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "",
+        732791265,
+        "randomize",
+        "high",
+        "auto",
+        "auto",
+        1,
+        "gpt-image-2",
+        1024,
+        1024
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 277,
+      "type": "16cfac5b-aabf-40b8-9f34-1fe8fda98bfa",
+      "pos": [
+        -1176.1345732335565,
+        245.97658203545456
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 384
+        },
+        {
+          "name": "text_b",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "text_b"
+          },
+          "link": 383
+        }
+      ],
+      "outputs": [
+        {
+          "name": "generated_text",
+          "type": "STRING",
+          "links": [
+            382
+          ]
+        }
+      ],
+      "properties": {
+        "proxyWidgets": [
+          [
+            "10",
+            "text_b"
+          ]
+        ],
+        "cnr_id": "comfy-core",
+        "ver": "0.22.3"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 278,
+      "type": "TextBox1",
+      "pos": [
+        -1646.1345732335567,
+        265.9765820354546
+      ],
+      "size": [
+        280,
+        200
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "text1",
+          "type": "STRING",
+          "links": [
+            383
+          ]
+        }
+      ],
+      "title": "Write your prompt here 👇",
+      "properties": {
+        "cnr_id": "RES4LYF",
+        "ver": "a3999a56a650da5cffe9e8f9f8b115f764603620",
+        "Node name for S&R": "TextBox1"
+      },
+      "widgets_values": [
+        "replac the woman sitting in the arim chaier with the man in the imae 2"
+      ]
+    },
+    {
+      "id": 271,
+      "type": "ImageBatchMulti",
+      "pos": [
+        -1179.3485613021776,
+        578.2439107407822
+      ],
+      "size": [
+        270,
+        122
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image_1",
+          "type": "IMAGE",
+          "link": 377
+        },
+        {
+          "name": "image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 378
+        },
+        {
+          "name": "image_3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 379
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            380,
+            384
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "dfc5ef9cd359e375227d11a8108778770203c28e",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        3,
+        null
+      ]
+    },
+    {
+      "id": 276,
+      "type": "PreviewAny",
+      "pos": [
+        -780,
+        250
+      ],
+      "size": [
+        420,
+        230
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 382
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            385
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.21.0",
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "links": [
+    [
+      377,
+      272,
+      0,
+      271,
+      0,
+      "IMAGE"
+    ],
+    [
+      378,
+      273,
+      0,
+      271,
+      1,
+      "IMAGE"
+    ],
+    [
+      379,
+      274,
+      0,
+      271,
+      2,
+      "IMAGE"
+    ],
+    [
+      380,
+      271,
+      0,
+      268,
+      0,
+      "IMAGE"
+    ],
+    [
+      381,
+      268,
+      0,
+      275,
+      0,
+      "IMAGE"
+    ],
+    [
+      382,
+      277,
+      0,
+      276,
+      0,
+      "STRING"
+    ],
+    [
+      383,
+      278,
+      0,
+      277,
+      1,
+      "STRING"
+    ],
+    [
+      384,
+      271,
+      0,
+      277,
+      0,
+      "IMAGE"
+    ],
+    [
+      385,
+      276,
+      0,
+      268,
+      2,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "16cfac5b-aabf-40b8-9f34-1fe8fda98bfa",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 278,
+          "lastLinkId": 385,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Prompt Enhancer",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -469.12718333761865,
+            416.3695395904133,
+            128,
+            88
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            980,
+            426.3695395904133,
+            132.568359375,
+            68
+          ]
+        },
+        "inputs": [
+          {
+            "id": "65a9f510-b734-48e4-8634-32a03694718f",
+            "name": "image",
+            "type": "IMAGE",
+            "linkIds": [
+              11
+            ],
+            "localized_name": "image",
+            "shape": 7,
+            "pos": [
+              51,
+              24
+            ]
+          },
+          {
+            "id": "a71c4c75-3e10-429e-9943-4f943ace4825",
+            "name": "text_b",
+            "type": "STRING",
+            "linkIds": [
+              9
+            ],
+            "localized_name": "text_b",
+            "shape": 7,
+            "pos": [
+              51,
+              44
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "aa24ea72-8bbc-44b0-bd9c-1438c4a5cc14",
+            "name": "generated_text",
+            "type": "STRING",
+            "linkIds": [
+              3
+            ],
+            "localized_name": "generated_text",
+            "pos": [
+              24,
+              24
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 8,
+            "type": "CLIPLoader",
+            "pos": [
+              -278.8927367847638,
+              179.7210197547613
+            ],
+            "size": [
+              370,
+              156
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "showAdvanced": false,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "CLIP",
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.21.0",
+              "Node name for S&R": "CLIPLoader",
+              "models": [
+                {
+                  "name": "gemma4_e4b_it_fp8_scaled.safetensors",
+                  "url": "https://huggingface.co/Comfy-Org/gemma-4/resolve/main/text_encoders/gemma4_e4b_it_fp8_scaled.safetensors",
+                  "directory": "text_encoders"
+                }
+              ]
+            },
+            "widgets_values": [
+              "gemma4_e4b_it_fp8_scaled.safetensors",
+              "stable_diffusion",
+              "default"
+            ]
+          },
+          {
+            "id": 9,
+            "type": "TextGenerate",
+            "pos": [
+              520,
+              270
+            ],
+            "size": [
+              400,
+              412
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "showAdvanced": true,
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 2
+              },
+              {
+                "localized_name": "image",
+                "name": "image",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 11
+              },
+              {
+                "localized_name": "video",
+                "name": "video",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": null
+              },
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "shape": 7,
+                "type": "AUDIO",
+                "link": null
+              },
+              {
+                "localized_name": "prompt",
+                "name": "prompt",
+                "type": "STRING",
+                "widget": {
+                  "name": "prompt"
+                },
+                "link": 10
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "generated_text",
+                "name": "generated_text",
+                "type": "STRING",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.21.0",
+              "Node name for S&R": "TextGenerate"
+            },
+            "widgets_values": [
+              "Describe the image, and transcribe the audio",
+              2048,
+              "on",
+              0.7,
+              64,
+              0.95,
+              0.05,
+              1.05,
+              0,
+              0,
+              false,
+              true
+            ]
+          },
+          {
+            "id": 10,
+            "type": "StringFunction|pysssss",
+            "pos": [
+              -281.12718333761865,
+              386.0454502284797
+            ],
+            "size": [
+              445.49413332074903,
+              384.9726091975856
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "text_b",
+                "name": "text_b",
+                "shape": 7,
+                "type": "STRING",
+                "widget": {
+                  "name": "text_b"
+                },
+                "link": 9
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  10
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "comfyui-custom-scripts",
+              "ver": "1.2.5",
+              "Node name for S&R": "StringFunction|pysssss"
+            },
+            "widgets_values": [
+              "append",
+              "no",
+              "You are a prompt-improving assistant for Nano Banana 2 image editing.\n\nYour task is to rewrite the user’s rough edit request into one clear, direct, production-ready instruction prompt.\n\nUse the provided image as visual context. The final prompt must describe the edit clearly and preserve the original image as much as possible.\n\nRules:\n- Return only the final improved prompt.\n- Do not give options.\n- Do not explain your reasoning.\n- Do not add markdown, titles, or bullet points.\n- Keep the prompt focused on the requested edit.\n- Mention what should stay unchanged: camera angle, composition, lighting, background, colors, furniture, floor, and overall mood.\n- If the subject is removed, describe how the hidden or covered area should be naturally reconstructed.\n\nUser rough prompt:\n\"",
+              "",
+              "\""
+            ]
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 2,
+            "origin_id": 8,
+            "origin_slot": 0,
+            "target_id": 9,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 10,
+            "origin_id": 10,
+            "origin_slot": 0,
+            "target_id": 9,
+            "target_slot": 4,
+            "type": "STRING"
+          },
+          {
+            "id": 11,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 9,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 9,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 10,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": 9,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7053305972007783,
+      "offset": [
+        2713.1150827800216,
+        -6.313081443148789
+      ]
+    },
+    "frontendVersion": "1.43.18",
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
